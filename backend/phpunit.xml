@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Two test suites:
+    unit: services tested with mocked DAOs; no database, no server   ->  composer test
+    api:  real HTTP requests to the running API (Apache + MySQL)      ->  composer test:api
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         testdox="true">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/unit</directory>
+        </testsuite>
+        <testsuite name="api">
+            <directory>tests/api</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <!-- Where the API runs. Change it if your folder or port is different. -->
+        <env name="API_BASE_URL" value="http://localhost/WebProgSEM3/backend"/>
+    </php>
+</phpunit>

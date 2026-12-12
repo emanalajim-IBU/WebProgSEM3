@@ -108,6 +108,23 @@ abstract class BaseDao
         return $statement->rowCount();
     }
 
+    /**
+     * Builds "(:p0, :p1, ...)" for an IN list and adds the values to $params.
+     * An empty list becomes "(NULL)", which matches no row.
+     */
+    protected function inList(array $values, string $prefix, array &$params): string
+    {
+        if (empty($values)) {
+            return '(NULL)';
+        }
+        $names = [];
+        foreach (array_values($values) as $i => $value) {
+            $names[] = ":$prefix$i";
+            $params["$prefix$i"] = $value;
+        }
+        return '(' . implode(', ', $names) . ')';
+    }
+
     private function filterColumns(array $data): array
     {
         if (empty($data)) {

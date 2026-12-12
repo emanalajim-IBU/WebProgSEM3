@@ -1,24 +1,25 @@
 <h1 class="h3 page-title mb-4">Dashboard</h1>
 
+<!-- Numbers are loaded from the API by DashboardController -->
 <div class="row g-3 mb-4">
   <div class="col-sm-6 col-xl-3">
     <div class="card stat-card h-100"><div class="card-body">
-      <div class="text-muted small">Open maintenance requests</div><div class="stat-value">3</div>
+      <div class="text-muted small">Active maintenance requests</div><div class="stat-value" id="statOpenRequests">&ndash;</div>
     </div></div>
   </div>
   <div class="col-sm-6 col-xl-3">
     <div class="card stat-card stat-amber h-100"><div class="card-body">
-      <div class="text-muted small">Announcements</div><div class="stat-value">4</div>
+      <div class="text-muted small">Announcements</div><div class="stat-value" id="statAnnouncements">&ndash;</div>
     </div></div>
   </div>
   <div class="col-sm-6 col-xl-3">
     <div class="card stat-card stat-info h-100"><div class="card-body">
-      <div class="text-muted small">Chat channels</div><div class="stat-value">4</div>
+      <div class="text-muted small">Chat channels</div><div class="stat-value" id="statChannels">&ndash;</div>
     </div></div>
   </div>
   <div class="col-sm-6 col-xl-3">
     <div class="card stat-card stat-dark h-100"><div class="card-body">
-      <div class="text-muted small">Residents</div><div class="stat-value">4</div>
+      <div class="text-muted small">Residents</div><div class="stat-value" id="statResidents">&ndash;</div>
     </div></div>
   </div>
 </div>
@@ -29,11 +30,8 @@
       <div class="card-header d-flex justify-content-between align-items-center">
         Latest announcements <a href="#/announcements" class="small">View all</a>
       </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item"><strong>Elevator inspection next Tuesday</strong><div class="small text-muted">Posted by Eman Alajim</div></li>
-        <li class="list-group-item"><strong>Water shut-off on Friday</strong><div class="small text-muted">Posted by Eman Alajim</div></li>
-        <li class="list-group-item"><strong>Garage cleaning on Saturday</strong><div class="small text-muted">Posted by Eman Alajim</div></li>
-      </ul>
+      <ul class="list-group list-group-flush" id="latestAnnouncements"></ul>
+      <div class="card-body text-muted d-none" id="latestAnnouncementsEmpty">No announcements yet.</div>
     </div>
     <div class="card">
       <div class="card-header d-flex justify-content-between align-items-center">
@@ -41,30 +39,44 @@
       </div>
       <div class="table-responsive">
         <table class="table align-middle mb-0">
-          <thead><tr><th>Title</th><th>Requested by</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Heating radiator not working, apt 7</td><td>Liam Novak</td><td><span class="badge text-bg-warning">Open</span></td></tr>
-            <tr><td>Elevator makes a loud noise</td><td>Noah Berg</td><td><span class="badge text-bg-warning">Open</span></td></tr>
-            <tr><td>Broken light in 3rd floor hallway</td><td>Liam Novak</td><td><span class="badge text-bg-info">In progress</span></td></tr>
-          </tbody>
+          <thead><tr><th scope="col">Title</th><th scope="col">Requested by</th><th scope="col">Status</th></tr></thead>
+          <tbody id="recentRequests"></tbody>
         </table>
       </div>
+      <div class="card-body text-muted d-none" id="recentRequestsEmpty">No maintenance requests yet.</div>
     </div>
   </div>
 
   <div class="col-lg-4">
-    <!-- Planned external API feature (Milestone 3): weather at the building -->
+    <!-- External API feature: weather at the building (backend -> Open-Meteo) -->
     <div class="card" id="weatherCard">
       <div class="card-header">Weather at the building</div>
       <div class="card-body text-center">
-        <i class="fa-solid fa-cloud-sun fa-3x text-warning mb-2"></i>
-        <div class="stat-value">18&deg;C</div>
-        <div class="text-muted">Partly cloudy</div>
-        <div class="small mt-2">Humidity 62% &middot; Wind 9 km/h</div>
+        <div id="weatherLoading" class="text-muted py-3">
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading weather...
+        </div>
+        <div id="weatherData" class="d-none">
+          <i id="weatherIcon" class="fa-solid fa-cloud-sun fa-3x text-warning mb-2" aria-hidden="true"></i>
+          <div class="stat-value"><span id="weatherTemperature"></span>&deg;C</div>
+          <div class="text-muted" id="weatherDescription"></div>
+          <div class="small mt-2">
+            Feels like <span id="weatherFeelsLike"></span>&deg;C &middot; Humidity <span id="weatherHumidity"></span>% &middot; Wind <span id="weatherWind"></span> km/h
+          </div>
+        </div>
+        <div id="weatherError" class="text-muted py-3 d-none">
+          <i class="fa-solid fa-cloud fa-2x mb-2" aria-hidden="true"></i>
+          <div id="weatherErrorText"></div>
+        </div>
       </div>
-      <div class="card-footer small text-muted">
-        Static preview. This card will show live data from a weather API through a backend endpoint, with a friendly message if the API is unavailable.
-      </div>
+      <div class="card-footer small text-muted">Live data from Open-Meteo for <span id="weatherCity">the building</span>.</div>
     </div>
   </div>
 </div>
+
+<template id="announcementItemTemplate">
+  <li class="list-group-item"><strong data-field="title"></strong><div class="small text-muted">Posted by <span data-field="full_name"></span></div></li>
+</template>
+
+<template id="requestRowTemplate">
+  <tr><td data-field="title"></td><td data-field="full_name"></td><td><span class="badge" data-role="status"></span></td></tr>
+</template>

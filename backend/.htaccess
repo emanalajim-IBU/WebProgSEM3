@@ -1,11 +1,11 @@
 RewriteEngine On
 
-# Pass the Authorization header to PHP (needed for JWT in Milestone 4)
+# Pass the Authorization header (Bearer JWT) to PHP
 SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 
-# Never serve internal folders or Composer files directly
-RewriteRule ^(config|logs|rest|middleware|vendor)(/|$) - [F,L]
-RewriteRule ^composer\.(json|lock)$ - [F,L]
+# Never serve internal folders, tests or Composer/PHPUnit files directly
+RewriteRule ^(config|logs|rest|middleware|vendor|tests)(/|$) - [F,L]
+RewriteRule ^(composer\.(json|lock)|phpunit\.xml)$ - [F,L]
 
 # Everything that is not a real file or folder goes to FlightPHP
 RewriteCond %{REQUEST_FILENAME} !-f

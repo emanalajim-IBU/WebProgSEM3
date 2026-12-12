@@ -1,108 +1,32 @@
 <div class="d-sm-flex justify-content-between align-items-center mb-4">
   <h1 class="h3 page-title mb-0">Chat channels</h1>
-  <button type="button" class="btn btn-primary mt-2 mt-sm-0" data-bs-toggle="modal" data-bs-target="#channelModal"><i class="fa-solid fa-plus me-1"></i>New channel</button>
+  <button type="button" class="btn btn-primary mt-2 mt-sm-0 admin-only" id="newChannelButton"><i class="fa-solid fa-plus me-1"></i>New channel</button>
 </div>
 
 <div class="row g-4">
   <div class="col-lg-4">
     <div class="card">
       <div class="card-header">Channels</div>
-      <div class="list-group list-group-flush" role="tablist">
-        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active" data-bs-toggle="list" data-bs-target="#channel-1" role="tab">
-          <span><i class="fa-solid fa-hashtag me-2"></i>General</span><span class="badge text-bg-light">public</span>
-        </button>
-        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-bs-toggle="list" data-bs-target="#channel-2" role="tab">
-          <span><i class="fa-solid fa-hashtag me-2"></i>Parking</span><span class="badge text-bg-light">public</span>
-        </button>
-        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-bs-toggle="list" data-bs-target="#channel-3" role="tab">
-          <span><i class="fa-solid fa-hashtag me-2"></i>Events</span><span class="badge text-bg-light">public</span>
-        </button>
-        <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" data-bs-toggle="list" data-bs-target="#channel-4" role="tab">
-          <span><i class="fa-solid fa-lock me-2"></i>Committee</span><span class="badge text-bg-light">private</span>
-        </button>
-      </div>
+      <div class="list-group list-group-flush" id="channelList"></div>
+      <div class="card-body text-muted d-none" id="channelListEmpty">No channels yet.</div>
     </div>
   </div>
 
   <div class="col-lg-8">
     <div class="card">
-      <div class="tab-content">
-        <div class="tab-pane fade show active" id="channel-1" role="tabpanel">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <span>General <span class="badge text-bg-light">public</span></span>
-            <span>
-              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#channelModal" aria-label="Edit channel"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" aria-label="Delete channel"><i class="fa-solid fa-trash"></i></button>
-            </span>
-          </div>
-          <div class="chat-messages card-body">
-            <div class="d-flex mb-3"><div class="avatar bg-primary me-3">EA</div><div><div class="fw-semibold">Eman Alajim</div><div>Hello everyone, welcome to the building chat.</div></div></div>
-            <div class="d-flex mb-3"><div class="avatar bg-info me-3">LN</div><div><div class="fw-semibold">Liam Novak</div><div>Does anyone know when the elevator inspection is scheduled?</div></div></div>
-            <div class="d-flex mb-3"><div class="avatar bg-primary me-3">EA</div><div><div class="fw-semibold">Eman Alajim</div><div>Next Tuesday morning. Details are in the announcements.</div></div></div>
-          </div>
-          <div class="card-footer">
-            <form class="input-group">
-              <input type="text" class="form-control" name="message_text" placeholder="Write a message" aria-label="Message" required>
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>Send</button>
-            </form>
-          </div>
-        </div>
-        <div class="tab-pane fade" id="channel-2" role="tabpanel">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <span>Parking <span class="badge text-bg-light">public</span></span>
-            <span>
-              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#channelModal" aria-label="Edit channel"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" aria-label="Delete channel"><i class="fa-solid fa-trash"></i></button>
-            </span>
-          </div>
-          <div class="chat-messages card-body">
-            <div class="d-flex mb-3"><div class="avatar bg-secondary me-3">NB</div><div><div class="fw-semibold">Noah Berg</div><div>Someone is parked in spot 14 again. Can the managers check?</div></div></div>
-            <div class="d-flex mb-3"><div class="avatar bg-primary me-3">EA</div><div><div class="fw-semibold">Eman Alajim</div><div>Thanks Noah, I will send a reminder to all residents today.</div></div></div>
-          </div>
-          <div class="card-footer">
-            <form class="input-group">
-              <input type="text" class="form-control" name="message_text" placeholder="Write a message" aria-label="Message" required>
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>Send</button>
-            </form>
-          </div>
-        </div>
-        <div class="tab-pane fade" id="channel-3" role="tabpanel">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <span>Events <span class="badge text-bg-light">public</span></span>
-            <span>
-              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#channelModal" aria-label="Edit channel"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" aria-label="Delete channel"><i class="fa-solid fa-trash"></i></button>
-            </span>
-          </div>
-          <div class="chat-messages card-body">
-            <div class="d-flex mb-3"><div class="avatar bg-dark me-3">MD</div><div><div class="fw-semibold">Mia Duran</div><div>Would anyone like to organise a garden afternoon this month?</div></div></div>
-            <div class="d-flex mb-3"><div class="avatar bg-success me-3">SM</div><div><div class="fw-semibold">Sofia Marin</div><div>Count me in!</div></div></div>
-          </div>
-          <div class="card-footer">
-            <form class="input-group">
-              <input type="text" class="form-control" name="message_text" placeholder="Write a message" aria-label="Message" required>
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>Send</button>
-            </form>
-          </div>
-        </div>
-        <div class="tab-pane fade" id="channel-4" role="tabpanel">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <span>Committee <span class="badge text-bg-light">private</span></span>
-            <span>
-              <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#channelModal" aria-label="Edit channel"><i class="fa-solid fa-pen"></i></button>
-              <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" aria-label="Delete channel"><i class="fa-solid fa-trash"></i></button>
-            </span>
-          </div>
-          <div class="chat-messages card-body">
-            <div class="d-flex mb-3"><div class="avatar bg-primary me-3">EA</div><div><div class="fw-semibold">Eman Alajim</div><div>The roof repair budget is on the agenda for the next meeting.</div></div></div>
-          </div>
-          <div class="card-footer">
-            <form class="input-group">
-              <input type="text" class="form-control" name="message_text" placeholder="Write a message" aria-label="Message" required>
-              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane me-1"></i>Send</button>
-            </form>
-          </div>
-        </div>
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><span id="channelTitle">Select a channel</span> <span class="badge text-bg-light d-none" id="channelType"></span></span>
+        <span class="d-none" id="channelActions">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="editChannelButton" aria-label="Edit channel"><i class="fa-solid fa-pen"></i></button>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="deleteChannelButton" aria-label="Delete channel"><i class="fa-solid fa-trash"></i></button>
+        </span>
+      </div>
+      <div class="chat-messages card-body" id="messageList" role="log" aria-live="polite" aria-label="Messages" tabindex="0"></div>
+      <div class="card-footer">
+        <form class="input-group" id="messageForm">
+          <input type="text" class="form-control" name="message_text" maxlength="2000" placeholder="Write a message" aria-label="Message" required disabled>
+          <button type="submit" class="btn btn-primary" disabled><i class="fa-solid fa-paper-plane me-1"></i>Send</button>
+        </form>
       </div>
     </div>
   </div>
@@ -110,23 +34,53 @@
 
 <div class="modal fade" id="channelModal" tabindex="-1" aria-labelledby="channelModalLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form class="modal-content">
+    <form class="modal-content" id="channelForm">
       <div class="modal-header"><h2 class="modal-title h5" id="channelModalLabel">Channel</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
       <div class="modal-body">
-        <div class="mb-3"><label for="channelName" class="form-label">Name</label><input type="text" class="form-control" id="channelName" name="name" required></div>
-        <div class="mb-3"><label for="channelType" class="form-label">Type</label><select class="form-select" id="channelType" name="type"><option value="public">Public</option><option value="private">Private</option></select></div>
+        <div class="mb-3"><label for="channelName" class="form-label">Name</label><input type="text" class="form-control" id="channelName" name="name" maxlength="100" required></div>
+        <div class="mb-3" id="channelBuildingGroup"><label for="channelBuildingSelect" class="form-label">Building</label><select class="form-select" id="channelBuildingSelect" name="building_id"></select><div class="form-text">The building cannot be changed later. Management chats are always private.</div></div>
+        <div class="mb-3"><label for="channelTypeSelect" class="form-label">Type</label><select class="form-select" id="channelTypeSelect" name="type"><option value="public">Public</option><option value="private">Private</option></select></div>
       </div>
       <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
     </form>
   </div>
 </div>
 
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form class="modal-content">
-      <div class="modal-header"><h2 class="modal-title h5" id="deleteModalLabel">Delete channel</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-      <div class="modal-body">Are you sure you want to delete this channel and its messages?</div>
-      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-danger">Delete</button></div>
+    <form class="modal-content" id="messageEditForm">
+      <div class="modal-header"><h2 class="modal-title h5" id="messageModalLabel">Edit message</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <label for="messageEditText" class="form-label">Message</label>
+        <textarea class="form-control" id="messageEditText" name="message_text" rows="3" maxlength="2000" required></textarea>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
     </form>
   </div>
 </div>
+
+<template id="channelGroupTemplate">
+  <button type="button" class="list-group-item list-group-item-action bg-light small text-uppercase text-muted fw-semibold" aria-expanded="true">
+    <i class="fa-solid fa-chevron-down fa-fw me-1" data-role="chevron" aria-hidden="true"></i><span data-field="group_name"></span>
+  </button>
+</template>
+
+<template id="channelItemTemplate">
+  <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <span><i class="fa-solid fa-hashtag me-2" data-role="icon"></i><span data-field="name"></span></span><span class="badge text-bg-light" data-field="type"></span>
+  </button>
+</template>
+
+<template id="messageTemplate">
+  <div class="d-flex mb-3">
+    <div class="avatar bg-primary me-3" data-field="initials"></div>
+    <div class="flex-grow-1">
+      <div class="fw-semibold" data-field="full_name"></div>
+      <div class="message-text" data-field="message_text"></div>
+    </div>
+    <div class="text-nowrap ms-2 d-none" data-role="actions">
+      <button type="button" class="btn btn-sm btn-link text-secondary" data-action="edit" aria-label="Edit message"><i class="fa-solid fa-pen"></i></button>
+      <button type="button" class="btn btn-sm btn-link text-danger" data-action="delete" aria-label="Delete message"><i class="fa-solid fa-trash"></i></button>
+    </div>
+  </div>
+</template>

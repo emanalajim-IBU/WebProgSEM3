@@ -8,8 +8,26 @@ backend/logs/*
 # Dependencies
 backend/vendor/
 
+# PHPUnit cache
+backend/.phpunit.result.cache
+
 # Editor / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local notes (ISSUES.md, testexplanation_example.txt, COLORS.md): never committed
+local-notes/
+# graphify output
+graphify-out/
+
+# More secrets and local state (nothing here exists yet; this keeps it that way)
+.env
+.env.*
+!.env.example
+.claude/
+node_modules/
+backend/.phpunit.cache/
+*.bak
+*.dump

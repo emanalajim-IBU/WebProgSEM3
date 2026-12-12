@@ -3,7 +3,17 @@
     "description": "REST API for the Building Management System",
     "type": "project",
     "require": {
-        "php": ">=8.0",
-        "flightphp/core": "^3.0"
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-pdo": "*",
+        "flightphp/core": "^3.0",
+        "firebase/php-jwt": "^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "scripts": {
+        "test": "phpunit --testsuite unit",
+        "test:api": "phpunit --testsuite api --fail-on-skipped"
     }
 }

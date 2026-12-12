@@ -1,37 +1,53 @@
 <?php
 
 require_once __DIR__ . '/../services/ApiException.php';
+require_once __DIR__ . '/../../middleware/RoleMiddleware.php';
 
 class RouteHelper
 {
+    /** Names of the five CRUD actions, used for $adminOnly below. */
+    public const ACTIONS = ['list', 'read', 'create', 'update', 'delete'];
+
     /**
-     * Registers the five CRUD routes for one entity.
+     * Registers the CRUD routes for one entity.
      * $factory creates the service when a request arrives (routes never call DAO classes).
+     * It receives nothing; the service gets the logged-in user from Flight::get('user').
+     * $adminOnly lists the actions that get ->addMiddleware(new RoleMiddleware(['admin'])).
+     * $adminAndManager lists the actions that admins and managers may call (the service then checks
+     * which buildings a manager may touch).
      */
-    public static function registerCrud(string $path, callable $factory): void
+    public static function registerCrud(string $path, callable $factory, array $adminOnly = [], array $adminAndManager = []): void
     {
-        Flight::route("GET $path", function () use ($factory) {
+        $routes = [];
+
+        $routes['list'] = Flight::route("GET $path", function () use ($factory) {
             Flight::json($factory()->listFiltered($_GET));
         });
 
-        Flight::route("GET $path/@id:[0-9]+", function ($id) use ($factory) {
+        $routes['read'] = Flight::route("GET $path/@id:[0-9]+", function ($id) use ($factory) {
             Flight::json($factory()->getById((int) $id));
         });
 
-        Flight::route("POST $path", function () use ($factory) {
+        $routes['create'] = Flight::route("POST $path", function () use ($factory) {
             Flight::json($factory()->create(self::readJsonBody()), 201);
         });
 
-        $update = function ($id) use ($factory) {
+        // PUT and PATCH both change only the fields that are sent
+        $routes['update'] = Flight::route("PUT|PATCH $path/@id:[0-9]+", function ($id) use ($factory) {
             Flight::json($factory()->update((int) $id, self::readJsonBody()));
-        };
-        Flight::route("PUT $path/@id:[0-9]+", $update);
-        Flight::route("PATCH $path/@id:[0-9]+", $update);
+        });
 
-        Flight::route("DELETE $path/@id:[0-9]+", function ($id) use ($factory) {
+        $routes['delete'] = Flight::route("DELETE $path/@id:[0-9]+", function ($id) use ($factory) {
             $factory()->delete((int) $id);
             Flight::json(['message' => 'Deleted successfully']);
         });
+
+        foreach ($adminOnly as $action) {
+            $routes[$action]->addMiddleware(new RoleMiddleware(['admin']));
+        }
+        foreach ($adminAndManager as $action) {
+            $routes[$action]->addMiddleware(new RoleMiddleware(['admin', 'manager']));
+        }
     }
 
     /** Reads the request body as a JSON object (400 if it is missing or invalid). */
