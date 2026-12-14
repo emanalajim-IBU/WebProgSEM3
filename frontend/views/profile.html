@@ -1,27 +1,43 @@
 <h1 class="h3 page-title mb-4">Profile</h1>
+<div class="alert alert-warning d-none" id="tempPasswordBanner" role="alert">
+  <i class="fa-solid fa-key me-1"></i>You are using a temporary password. Choose your own password below to continue.
+</div>
 <div class="row g-4">
-  <div class="col-lg-6">
-    <div class="card">
-      <div class="card-header">Account details</div>
+  <div class="col-lg-4">
+    <div class="card text-center profile-summary">
+      <div class="profile-banner"></div>
       <div class="card-body">
-        <form>
-          <div class="mb-3"><label for="profileName" class="form-label">Full name</label><input type="text" class="form-control" id="profileName" name="full_name" value="Eman Alajim" required></div>
-          <div class="mb-3"><label for="profileEmail" class="form-label">Email</label><input type="email" class="form-control" id="profileEmail" name="email" value="eman.alajim@stu.ibu.edu.ba" required></div>
-          <div class="mb-3"><label for="profileRole" class="form-label">Role</label><input type="text" class="form-control" id="profileRole" value="admin" disabled></div>
-          <button type="submit" class="btn btn-primary">Save changes</button>
-        </form>
+        <div class="avatar profile-avatar" id="profileAvatar" aria-hidden="true"></div>
+        <h2 class="h5 fw-bold mb-1 text-break" id="profileDisplayName"></h2>
+        <p class="text-muted small mb-3 text-break" id="profileDisplayEmail"></p>
+        <span class="badge text-bg-light text-capitalize" id="profileRole"></span>
+        <div class="border-top mt-3 pt-3 d-none" id="profileBuildingGroup">
+          <i class="fa-solid fa-building me-1 text-primary" aria-hidden="true"></i><span class="fw-semibold" id="profileBuilding"></span>
+          <div class="small text-muted" id="profileStairway"></div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="col-lg-6">
-    <div class="card">
-      <div class="card-header">Change password</div>
+  <div class="col-lg-8">
+    <div class="card mb-4">
+      <div class="card-header"><i class="fa-solid fa-id-card me-2" aria-hidden="true"></i>Account details</div>
       <div class="card-body">
-        <form>
-          <div class="mb-3"><label for="currentPassword" class="form-label">Current password</label><input type="password" class="form-control" id="currentPassword" name="current_password" required></div>
-          <div class="mb-3"><label for="newPassword" class="form-label">New password</label><input type="password" class="form-control" id="newPassword" name="new_password" minlength="8" required></div>
-          <div class="mb-3"><label for="confirmPassword" class="form-label">Confirm new password</label><input type="password" class="form-control" id="confirmPassword" name="confirm_password" minlength="8" required></div>
-          <button type="submit" class="btn btn-primary">Update password</button>
+        <form id="profileForm" class="row g-3">
+          <div class="col-md-6"><label for="profileName" class="form-label">Full name</label><input type="text" class="form-control" id="profileName" name="full_name" maxlength="100" autocomplete="name" required></div>
+          <div class="col-md-6"><label for="profileEmail" class="form-label">Email</label><input type="email" class="form-control" id="profileEmail" name="email" maxlength="150" autocomplete="email" required></div>
+          <div class="col-12 d-none" id="emailPasswordGroup"><label for="emailPassword" class="form-label">Current password (needed to change the email)</label><input type="password" class="form-control" id="emailPassword" name="current_password" autocomplete="current-password"></div>
+          <div class="col-12 text-end"><button type="submit" class="btn btn-primary">Save changes</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-lock me-2" aria-hidden="true"></i>Change password</div>
+      <div class="card-body">
+        <form id="passwordForm" class="row g-3">
+          <div class="col-12"><label for="currentPassword" class="form-label">Current password</label><input type="password" class="form-control" id="currentPassword" name="current_password" autocomplete="current-password" required></div>
+          <div class="col-md-6"><label for="newPassword" class="form-label">New password</label><input type="password" class="form-control" id="newPassword" name="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+          <div class="col-md-6"><label for="confirmPassword" class="form-label">Confirm new password</label><input type="password" class="form-control" id="confirmPassword" name="confirm_password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+          <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-2"><span class="text-muted small">At least 8 characters.</span><button type="submit" class="btn btn-primary">Update password</button></div>
         </form>
       </div>
     </div>

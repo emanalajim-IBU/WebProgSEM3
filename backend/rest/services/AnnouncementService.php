@@ -2,18 +2,19 @@
 
 require_once __DIR__ . '/BaseService.php';
 require_once __DIR__ . '/../dao/AnnouncementDao.php';
-require_once __DIR__ . '/../dao/UserDao.php';
 
+/**
+ * Announcements are app-wide: every logged-in user sees all of them, only admins write them.
+ * RoleMiddleware in AnnouncementRoutes lets only admins write; the rules here check again.
+ */
 class AnnouncementService extends BaseService
 {
     private AnnouncementDao $announcementDao;
-    private UserDao $userDao;
 
-    public function __construct()
+    public function __construct(?array $currentUser = null, ?AnnouncementDao $announcementDao = null, ?AccessPolicy $accessPolicy = null)
     {
-        $this->announcementDao = new AnnouncementDao();
-        $this->userDao = new UserDao();
-        parent::__construct($this->announcementDao);
+        $this->announcementDao = $announcementDao ?? new AnnouncementDao();
+        parent::__construct($this->announcementDao, $currentUser, $accessPolicy);
     }
 
     protected function entityName(): string
@@ -21,30 +22,33 @@ class AnnouncementService extends BaseService
         return 'Announcement';
     }
 
-    /** All announcements with the author's name, newest first. */
+    /** All announcements, with the author's name, newest first. */
     public function listFiltered(array $query): array
     {
         return $this->announcementDao->getAllWithAuthor();
     }
 
+    protected function checkCanModify(array $row): void
+    {
+        $this->requireAdmin();
+    }
+
+    private function requireAdmin(): void
+    {
+        if (!$this->access()->isAdmin()) {
+            throw new ApiException('Only admins can write announcements', 403);
+        }
+    }
+
     protected function validate(array $data, bool $isCreate, ?int $id = null): array
     {
+        $this->requireAdmin();
         $errors = [];
         $clean = [];
 
-        // The author cannot change, and only admins may write announcements
+        // The author is the logged-in admin and cannot change; created_by in the body is ignored
         if ($isCreate) {
-            $createdBy = $this->positiveInt($data, 'created_by', $errors, true);
-            if ($createdBy !== null) {
-                $author = $this->userDao->getById($createdBy);
-                if ($author === null) {
-                    $errors['created_by'] = 'user does not exist';
-                } elseif ($author['role'] !== 'admin') {
-                    throw new ApiException('Only admins can create announcements', 403);
-                } else {
-                    $clean['created_by'] = $createdBy;
-                }
-            }
+            $clean['created_by'] = $this->currentUserId();
         }
 
         $title = $this->readString($data, 'title', 200, $errors, $isCreate);

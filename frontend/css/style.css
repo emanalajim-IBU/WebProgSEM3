@@ -1,45 +1,170 @@
+/* =============================================================================
+   Theme: vibrant magenta + orange
+   Primary #a21caf (vivid magenta), accent orange #FF8C42, sunny amber and sky blue for the status
+   badges, off-white background. White text on primary, success and danger meets WCAG AA (4.5:1).
+   ============================================================================= */
 :root {
-  --bms-primary: #55057a;
-  --bms-primary-dark: #370269;
-  --bms-accent: #ff9100;
-  --bms-bg: #f4f7f6;
+  /* Muted magenta (primary) */
+  --bms-primary: #a21caf;
+  --bms-primary-dark: #86198f;
+  --bms-primary-deep: #4a044e;
+  --bms-primary-soft: #fae8ff;
+  --bms-primary-line: #f0abfc;
+  /* Orange (complementary accent, light theme) */
+  --bms-accent: #FF8C42;
+  --bms-accent-light: #FF8C42;
+  --bms-accent-soft: #ffe8d9;
+  /* Supporting colours */
+  --bms-gold: #fbbf24;
+  --bms-gold-dark: #b45309;
+  --bms-blue: #38bdf8;
+  --bms-rose: #e11d48;
+  /* Neutrals with a hint of the base colour */
+  --bms-bg: #F9F9F9;
+  --bms-ink: #2f2830;
+  --bms-muted: #6f6470;
+  --bms-shadow: 0 .25rem 1.25rem rgba(74, 4, 78, .08);
+  --bms-radius: .9rem;
   --bms-sidebar-width: 15rem;
-  --bs-primary: #cd00cd;
-  --bs-primary-rgb: 15, 118, 110;
-  --bs-link-color-rgb: 15, 118, 110;
-  --bs-link-hover-color-rgb: 11, 79, 74;
+  --bms-rail-width: 4.5rem;
+
+  /* Bootstrap variables: the -rgb values must match the colours above
+     (Bootstrap builds text-primary, bg-primary, text-bg-success, ... from them) */
+  --bs-primary: #a21caf;
+  --bs-primary-rgb: 162, 28, 175;
+  --bs-success: #047857;
+  --bs-success-rgb: 4, 120, 87;      /* "Resolved" badge, success toast (white text) */
+  --bs-warning: #fbbf24;
+  --bs-warning-rgb: 251, 191, 36;     /* "Open" badge, weather icon (dark text) */
+  --bs-info: #38bdf8;
+  --bs-info-rgb: 56, 189, 248;        /* "In progress" badge (dark text) */
+  --bs-danger: #e11d48;
+  --bs-danger-rgb: 225, 29, 72;        /* delete buttons, error toast (white text) */
+  --bs-secondary-rgb: 111, 100, 112;   /* "resident" badge: plum grey instead of cold grey */
+  --bs-body-color: #2f2830;
+  --bs-body-color-rgb: 47, 40, 48;
+  --bs-secondary-color: #6f6470;       /* .text-muted */
+  --bs-link-color-rgb: 134, 25, 143;   /* a little darker than the primary, for small text */
+  --bs-link-hover-color-rgb: 74, 4, 78;
+  --bs-border-color: #e9e0e8;
+  --bs-focus-ring-color: rgba(162, 28, 175, .25);
   --bs-body-font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-body { background: var(--bms-bg); }
+
+body { background: var(--bms-bg); color: var(--bms-ink); }
+.page-title { font-weight: 700; color: var(--bms-primary-deep); letter-spacing: -.01em; }
+.text-muted { color: var(--bms-muted) !important; }
+::selection { background: var(--bms-primary-line); }
+
+/* ----- Buttons ----- */
+.btn { border-radius: .6rem; font-weight: 600; }
 .btn-primary {
   --bs-btn-bg: var(--bms-primary); --bs-btn-border-color: var(--bms-primary);
   --bs-btn-hover-bg: var(--bms-primary-dark); --bs-btn-hover-border-color: var(--bms-primary-dark);
-  --bs-btn-active-bg: var(--bms-primary-dark); --bs-btn-active-border-color: var(--bms-primary-dark);
+  --bs-btn-active-bg: var(--bms-primary-deep); --bs-btn-active-border-color: var(--bms-primary-deep);
+  --bs-btn-disabled-bg: var(--bms-primary); --bs-btn-disabled-border-color: var(--bms-primary);
+  --bs-btn-focus-shadow-rgb: 162, 28, 175;
+  box-shadow: 0 .25rem .75rem rgba(162, 28, 175, .25);
 }
 .btn-outline-primary {
   --bs-btn-color: var(--bms-primary); --bs-btn-border-color: var(--bms-primary);
   --bs-btn-hover-bg: var(--bms-primary); --bs-btn-hover-border-color: var(--bms-primary);
-  --bs-btn-active-bg: var(--bms-primary); --bs-btn-active-border-color: var(--bms-primary);
+  --bs-btn-active-bg: var(--bms-primary-dark); --bs-btn-active-border-color: var(--bms-primary-dark);
+  --bs-btn-focus-shadow-rgb: 162, 28, 175;
 }
-.card { border: 0; box-shadow: 0 .15rem 1rem rgba(33, 37, 41, .08); }
-.card-header { background: #fff; font-weight: 600; }
-.page-title { font-weight: 700; }
+.btn-secondary {
+  --bs-btn-bg: #ece4eb; --bs-btn-border-color: #ece4eb; --bs-btn-color: var(--bms-ink);
+  --bs-btn-hover-bg: #e0d5df; --bs-btn-hover-border-color: #e0d5df; --bs-btn-hover-color: var(--bms-ink);
+  --bs-btn-active-bg: #d5c8d4; --bs-btn-active-border-color: #d5c8d4; --bs-btn-active-color: var(--bms-ink);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--bms-muted); --bs-btn-border-color: var(--bms-primary-line);
+  --bs-btn-hover-bg: var(--bms-primary-soft); --bs-btn-hover-border-color: var(--bms-primary-line);
+  --bs-btn-hover-color: var(--bms-primary-dark);
+}
+.btn-danger {
+  --bs-btn-bg: var(--bms-rose); --bs-btn-border-color: var(--bms-rose);
+  --bs-btn-hover-bg: #be123c; --bs-btn-hover-border-color: #be123c;
+  --bs-btn-active-bg: #9f1239; --bs-btn-active-border-color: #9f1239;
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--bms-rose); --bs-btn-border-color: #e3b8c1;
+  --bs-btn-hover-bg: var(--bms-rose); --bs-btn-hover-border-color: var(--bms-rose);
+  --bs-btn-active-bg: #be123c; --bs-btn-active-border-color: #be123c;
+}
 
-/* Sidebar: off-canvas on phones, fixed on desktop */
+/* ----- Forms (Bootstrap's compiled CSS has its blue focus colours hard-coded) ----- */
+.form-control, .form-select { border-radius: .6rem; border-color: var(--bs-border-color); }
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: #e879f9; box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color);
+}
+.form-check-input:checked { background-color: var(--bms-primary); border-color: var(--bms-primary); }
+.form-label { font-weight: 600; font-size: .875rem; color: var(--bms-primary-deep); }
+
+/* ----- Cards, lists, tables ----- */
+.card { border: 0; border-radius: var(--bms-radius); box-shadow: var(--bms-shadow); }
+/* Tables and lists at the bottom of a card follow its rounded corners */
+.card > .table-responsive:last-child, .card > .list-group:last-child { border-radius: 0 0 var(--bms-radius) var(--bms-radius); overflow: hidden; }
+.card-header {
+  background: transparent; font-weight: 700; color: var(--bms-primary-deep);
+  border-bottom: 1px solid var(--bs-border-color); padding: .9rem 1.25rem;
+}
+.card-header:first-child { border-radius: var(--bms-radius) var(--bms-radius) 0 0; }
+.list-group {
+  --bs-list-group-active-bg: var(--bms-primary-soft);
+  --bs-list-group-active-border-color: var(--bms-primary-line);
+  --bs-list-group-active-color: var(--bms-primary-deep);
+  --bs-list-group-action-hover-bg: #fdf4ff;
+  --bs-list-group-border-color: var(--bs-border-color);
+}
+.list-group-item.active { font-weight: 600; }
+.table { --bs-table-hover-bg: #fdf4ff; --bs-table-border-color: var(--bs-border-color); }
+.table > thead th {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--bms-muted); font-weight: 700; background: #fdf4ff;
+}
+.badge { font-weight: 600; border-radius: .5rem; padding: .4em .65em; }
+.text-bg-light { background-color: var(--bms-primary-soft) !important; color: var(--bms-primary-dark) !important; }
+.modal-content { border: 0; border-radius: var(--bms-radius); box-shadow: 0 1rem 3rem rgba(74, 4, 78, .2); }
+.alert-danger { --bs-alert-bg: #f8e6ea; --bs-alert-border-color: #efc9d1; --bs-alert-color: #7d2f3f; }
+.toast { border-radius: .7rem; box-shadow: var(--bms-shadow); }
+
+/* ----- Sidebar: off-canvas on phones, fixed on desktop ----- */
 .sidebar {
   position: fixed; top: 0; bottom: 0; left: 0; z-index: 1040;
   width: var(--bms-sidebar-width); overflow-y: auto;
-  background: linear-gradient(180deg, var(--bms-primary) 0%, var(--bms-primary-dark) 100%);
+  background: linear-gradient(180deg, var(--bms-primary-dark) 0%, var(--bms-primary-deep) 100%);
   transform: translateX(-100%); transition: transform .2s ease;
+  display: flex; flex-direction: column;
 }
-.sidebar-brand { height: 4.5rem; color: #fff; text-decoration: none; font-weight: 700; line-height: 1.1; }
-.sidebar .nav-link { color: rgba(255, 255, 255, .8); font-weight: 600; font-size: .9rem; border-radius: .4rem; }
-.sidebar .nav-link i { width: 1.6rem; }
-.sidebar .nav-link:hover { color: #fff; }
-.sidebar .nav-link.active { color: #fff; background: rgba(255, 255, 255, .16); }
-.sidebar-heading { padding: 1rem .75rem .25rem; font-size: .7rem; font-weight: 700; color: rgba(255, 255, 255, .5); }
-.sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 1039; background: rgba(0, 0, 0, .5); }
-.topbar { position: sticky; top: 0; z-index: 1030; height: 4.5rem; }
+.sidebar-top { height: 5.5rem; flex: 0 0 auto; padding-top: .75rem; }
+/* One column that never wraps (Bootstrap's .nav does); "Account" (profile, logout) sits at the bottom */
+.sidebar .nav { flex: 1 0 auto; flex-wrap: nowrap; padding-bottom: 1rem; }
+.sidebar-account { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, .15); }
+.sidebar-brand { color: #fff; text-decoration: none; font-weight: 700; line-height: 1.1; }
+.btn-sidebar-toggle { color: #fff; background: rgba(255, 255, 255, .12); border: 0; box-shadow: none; }
+.btn-sidebar-toggle:hover, .btn-sidebar-toggle:focus-visible { color: #fff; background: rgba(255, 255, 255, .25); }
+.sidebar-brand:hover { color: #fff; }
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, .78); font-weight: 600; font-size: .9rem; border-radius: .6rem;
+  margin-bottom: .15rem; transition: background-color .15s ease, color .15s ease;
+}
+.sidebar .nav-link i { width: 1.6rem; margin-right: .5rem; text-align: center; opacity: .85; }
+.sidebar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+/* Active page: soft highlight + accent marker */
+.sidebar .nav-link.active {
+  color: #fff; background: rgba(255, 255, 255, .14);
+  box-shadow: inset .25rem 0 0 var(--bms-accent-light);
+}
+.sidebar .nav-link.active i { color: var(--bms-accent-light); opacity: 1; }
+.sidebar-heading {
+  padding: 1rem .75rem .25rem; font-size: .68rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .75);
+}
+.sidebar-backdrop { display: none; position: fixed; inset: 0; z-index: 1039; background: rgba(47, 40, 48, .5); }
+.topbar { position: sticky; top: 0; z-index: 1030; height: 4.5rem; box-shadow: 0 1px 0 var(--bs-border-color) !important; }
+.topbar .nav-link { color: var(--bms-ink); }
+.topbar .nav-link i { color: var(--bms-primary); }
 #contentWrapper { min-height: 100vh; }
 @media (max-width: 767.98px) {
   body.sidebar-toggled .sidebar { transform: none; }
@@ -48,24 +173,102 @@ body { background: var(--bms-bg); }
 @media (min-width: 768px) {
   .sidebar { transform: none; }
   #contentWrapper { margin-left: var(--bms-sidebar-width); }
-  body.sidebar-toggled .sidebar { transform: translateX(-100%); }
-  body.sidebar-toggled #contentWrapper { margin-left: 0; }
+  /* Collapsed: a narrow icon rail; the button that expands it stays inside the menu */
+  .sidebar, #contentWrapper { transition: width .2s ease, margin-left .2s ease; }
+  body.sidebar-toggled .sidebar { width: var(--bms-rail-width); overflow-x: hidden; }
+  body.sidebar-toggled #contentWrapper { margin-left: var(--bms-rail-width); }
+  body.sidebar-toggled .sidebar-top { flex-direction: column; justify-content: center; gap: .75rem; height: 8.75rem; padding: 1.25rem 0 .5rem !important; }
+  body.sidebar-toggled .sidebar-brand-text { display: none; }
+  /* In the rail a group heading becomes a short line, so the icons stay grouped */
+  body.sidebar-toggled .sidebar-heading { font-size: 0; padding: 0; margin: .5rem .6rem; border-top: 1px solid rgba(255, 255, 255, .2); }
+  body.sidebar-toggled .sidebar-account { margin-top: auto; }
+  body.sidebar-toggled .sidebar-brand img { margin: 0 !important; }
+  body.sidebar-toggled .sidebar .nav { padding: 0 .5rem !important; }
+  body.sidebar-toggled .sidebar .nav-link { font-size: 0; display: flex; align-items: center; justify-content: center; height: 2.75rem; padding: 0; }
+  body.sidebar-toggled .sidebar .nav-link i { font-size: 1.05rem; margin: 0; }
 }
 
-/* Dashboard stat cards */
-.stat-card { border-left: .3rem solid var(--bms-primary); }
-.stat-card.stat-amber { border-left-color: var(--bms-accent); }
-.stat-card.stat-info { border-left-color: #0891b2; }
-.stat-card.stat-dark { border-left-color: #475569; }
-.stat-value { font-size: 1.75rem; font-weight: 700; }
+/* ----- Dashboard stat cards: coloured top strip + tinted number ----- */
+.stat-card { border-top: .3rem solid var(--bms-primary); transition: transform .15s ease, box-shadow .15s ease; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1.5rem rgba(74, 4, 78, .12); }
+.stat-card .stat-value { color: var(--bms-primary-dark); }
+.stat-card.stat-amber { border-top-color: var(--bms-gold); }
+.stat-card.stat-amber .stat-value { color: #92400e; }
+.stat-card.stat-info { border-top-color: var(--bms-accent); }
+.stat-card.stat-info .stat-value { color: #b4501a; } /* darker orange: #FF8C42 text is too faint on white */
+.stat-card.stat-dark { border-top-color: var(--bms-muted); }
+.stat-card.stat-dark .stat-value { color: var(--bms-ink); }
+.stat-value { font-size: 2rem; font-weight: 700; line-height: 1.2; }
 
-/* Auth pages */
-.auth-wrapper { min-height: 100vh; background: linear-gradient(160deg, var(--bms-primary) 0%, var(--bms-primary-dark) 100%); }
+/* ----- Auth pages: muted magenta with a soft sage glow ----- */
+.auth-wrapper {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(110, 231, 183, .45) 0, transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(251, 191, 36, .25) 0, transparent 35%),
+    linear-gradient(160deg, var(--bms-primary) 0%, var(--bms-primary-deep) 100%);
+}
+.auth-wrapper .card { box-shadow: 0 1.5rem 3rem rgba(30, 15, 30, .3); }
 
-/* Chat */
+/* ----- Profile ----- */
+.profile-summary { overflow: hidden; }
+.profile-banner { height: 5.5rem; background: linear-gradient(135deg, #cd00cd 0%, var(--bms-primary-deep) 100%); }
+.avatar.profile-avatar {
+  width: 5.5rem; height: 5.5rem; flex-basis: 5.5rem; font-size: 1.75rem; margin: -3.75rem auto .75rem;
+  background: #cd00cd; border: .3rem solid #fff;
+}
+
+/* ----- Chat ----- */
 .chat-messages { height: 22rem; overflow-y: auto; }
 .avatar {
   width: 2.25rem; height: 2.25rem; flex: 0 0 2.25rem; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   color: #fff; font-size: .8rem; font-weight: 700;
+}
+
+/* Role-based UI: .admin-only elements are hidden unless <body> has .role-admin (set in Utils.renderCurrentUser).
+   Only a convenience: the backend checks every permission again. */
+body:not(.role-admin) .admin-only { display: none !important; }
+body:not(.is-staff) .staff-only { display: none !important; }
+body:not(.role-resident) .resident-only { display: none !important; }
+body:not(.role-worker) .worker-only { display: none !important; }
+
+/* User text (messages, announcements) keeps its line breaks and long words wrap */
+.message-text, .announcement-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ----- Dark mode (Bootstrap darkens its own parts; these are the colours set by hand above) ----- */
+html[data-theme="dark"] {
+  --bms-bg: #141018; --bms-ink: #ece6ef; --bms-muted: #a99fb0; --bms-primary-soft: #3b1140; --bms-primary-line: #7a2a83;
+  --bs-body-bg: #1e1823; --bs-body-color: #ece6ef; --bs-body-color-rgb: 236, 230, 239; --bs-secondary-color: #a99fb0;
+  --bs-border-color: #352c3c; --bs-link-color-rgb: 240, 171, 252; --bs-link-hover-color-rgb: 250, 232, 255;
+}
+html[data-theme="dark"] .page-title, html[data-theme="dark"] .card-header, html[data-theme="dark"] .form-label { color: #f5d0fe; }
+html[data-theme="dark"] .topbar, html[data-theme="dark"] .list-group-item.bg-light { background-color: var(--bs-body-bg) !important; }
+html[data-theme="dark"] .table > thead th, html[data-theme="dark"] .table { --bs-table-bg-state: transparent; --bs-table-hover-bg: #2a2131; }
+html[data-theme="dark"] .table > thead th { background: #261d2d; }
+html[data-theme="dark"] .list-group { --bs-list-group-action-hover-bg: #2a2131; --bs-list-group-active-color: #fae8ff; }
+html[data-theme="dark"] .text-bg-light { color: #f5d0fe !important; }
+html[data-theme="dark"] .stat-card .stat-value { color: #f0abfc; }
+html[data-theme="dark"] .stat-card.stat-amber .stat-value { color: #fbbf24; }
+html[data-theme="dark"] .stat-card.stat-info .stat-value { color: var(--bms-accent); }
+html[data-theme="dark"] .stat-card.stat-dark .stat-value { color: var(--bms-ink); }
+html[data-theme="dark"] .btn-secondary { --bs-btn-bg: #3a3042; --bs-btn-border-color: #3a3042; --bs-btn-hover-bg: #4a3e54; --bs-btn-hover-border-color: #4a3e54; }
+html[data-theme="dark"] .profile-avatar { border-color: var(--bs-body-bg); }
+
+/* ----- Accessibility ----- */
+/* A clear ring for keyboard users (mouse clicks do not show it) */
+a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visible,
+.list-group-item:focus-visible, .chat-messages:focus-visible {
+  outline: 3px solid var(--bms-primary); outline-offset: 2px;
+}
+.sidebar a:focus-visible, .sidebar button:focus-visible { outline-color: #fff; outline-offset: -3px; }
+html[data-theme="dark"] :focus-visible { outline-color: #f0abfc; }
+h1.page-title:focus { outline: none; }
+.skip-link:focus { position: fixed !important; top: .5rem; left: .5rem; z-index: 2000; }
+/* The closed phone menu is off screen, so it must not be reachable with Tab either */
+@media (max-width: 767.98px) {
+  body:not(.sidebar-toggled) .sidebar { visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

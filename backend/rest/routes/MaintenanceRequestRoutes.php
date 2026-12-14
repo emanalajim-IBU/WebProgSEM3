@@ -7,6 +7,10 @@ class MaintenanceRequestRoutes
 {
     public static function register(): void
     {
-        RouteHelper::registerCrud('/maintenance-requests', fn () => new MaintenanceRequestService());
+        // Residents (and managers with a home building) create requests; MaintenanceRequestService checks the rules
+        RouteHelper::registerCrud(
+            '/maintenance-requests',
+            fn () => new MaintenanceRequestService(Flight::get('user'))
+        );
     }
 }

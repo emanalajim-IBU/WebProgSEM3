@@ -2,19 +2,28 @@
 
 require_once __DIR__ . '/ApiException.php';
 require_once __DIR__ . '/../dao/BaseDao.php';
+require_once __DIR__ . '/AccessPolicy.php';
 
 /**
  * Shared service logic: reading, creating, updating and deleting with validation.
- * Child services only describe their own validation rules.
+ * Child services only describe their own validation and permission rules.
  * Services are the only layer that calls the DAO classes.
+ *
+ * $currentUser is the logged-in user from the JWT (Flight::get('user')):
+ * ['user_id' => 2, 'full_name' => ..., 'email' => ..., 'role' => 'resident'].
+ * Identity always comes from here, never from the request body.
  */
 abstract class BaseService
 {
     protected BaseDao $dao;
+    protected ?array $currentUser;
+    private ?AccessPolicy $accessPolicy;
 
-    public function __construct(BaseDao $dao)
+    public function __construct(BaseDao $dao, ?array $currentUser = null, ?AccessPolicy $accessPolicy = null)
     {
         $this->dao = $dao;
+        $this->currentUser = $currentUser;
+        $this->accessPolicy = $accessPolicy;
     }
 
     /** Name used in "not found" messages, for example "User". */
@@ -39,10 +48,8 @@ abstract class BaseService
 
     public function getById(int $id): array
     {
-        $row = $this->dao->getById($id);
-        if ($row === null) {
-            throw new ApiException($this->entityName() . ' not found', 404);
-        }
+        $row = $this->find($id);
+        $this->checkCanRead($row);
         return $row;
     }
 
@@ -50,24 +57,77 @@ abstract class BaseService
     {
         $clean = $this->validate($data, true);
         $id = $this->dao->insert($clean);
-        return $this->getById($id);
+        return $this->find($id);
     }
 
     public function update(int $id, array $data): array
     {
-        $this->getById($id);
+        $this->checkCanModify($this->find($id));
         $clean = $this->validate($data, false, $id);
         if (empty($clean)) {
             throw new ApiException('No valid fields to update', 400);
         }
         $this->dao->update($id, $clean);
-        return $this->getById($id);
+        return $this->find($id);
     }
 
     public function delete(int $id): void
     {
-        $this->getById($id);
+        $this->checkCanModify($this->find($id));
         $this->dao->delete($id);
+    }
+
+    /** The row with this id, or 404. No permission check. */
+    protected function find(int $id): array
+    {
+        $row = $this->dao->getById($id);
+        if ($row === null) {
+            throw new ApiException($this->entityName() . ' not found', 404);
+        }
+        return $row;
+    }
+
+    // ----- permission hooks (child services override them) -----
+
+    /** Throws 403 when the current user may not see this row. Default: everybody may. */
+    protected function checkCanRead(array $row): void
+    {
+    }
+
+    /** Throws 403 when the current user may not change or delete this row. Default: read rule. */
+    protected function checkCanModify(array $row): void
+    {
+        $this->checkCanRead($row);
+    }
+
+    // ----- current user helpers -----
+
+    /** The building and role rules (see AccessPolicy). */
+    protected function access(): AccessPolicy
+    {
+        return $this->accessPolicy ??= new AccessPolicy($this->currentUser);
+    }
+
+    protected function isAdmin(): bool
+    {
+        return ($this->currentUser['role'] ?? null) === 'admin';
+    }
+
+    /** Id of the logged-in user; 401 when the service runs without one. */
+    protected function currentUserId(): int
+    {
+        if (!isset($this->currentUser['user_id'])) {
+            throw new ApiException('Authentication required', 401);
+        }
+        return (int) $this->currentUser['user_id'];
+    }
+
+    /** Ownership rule: admins may change everything, residents only their own rows. */
+    protected function requireOwnerOrAdmin(int $ownerId): void
+    {
+        if (!$this->isAdmin() && $ownerId !== $this->currentUserId()) {
+            throw new ApiException('You can only change your own ' . strtolower($this->entityName()) . 's', 403);
+        }
     }
 
     // ----- validation helpers -----

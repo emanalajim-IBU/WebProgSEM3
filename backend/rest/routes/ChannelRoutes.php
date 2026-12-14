@@ -7,6 +7,12 @@ class ChannelRoutes
 {
     public static function register(): void
     {
-        RouteHelper::registerCrud('/channels', fn () => new ChannelService());
+        // Reading: everybody, but ChannelService only returns the channels the user may read;
+        // writing: admins only
+        RouteHelper::registerCrud(
+            '/channels',
+            fn () => new ChannelService(Flight::get('user')),
+            ['create', 'update', 'delete']
+        );
     }
 }

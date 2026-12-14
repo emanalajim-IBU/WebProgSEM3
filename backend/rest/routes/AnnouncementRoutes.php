@@ -7,6 +7,11 @@ class AnnouncementRoutes
 {
     public static function register(): void
     {
-        RouteHelper::registerCrud('/announcements', fn () => new AnnouncementService());
+        // Reading: everybody, all announcements; writing: admins only
+        RouteHelper::registerCrud(
+            '/announcements',
+            fn () => new AnnouncementService(Flight::get('user')),
+            ['create', 'update', 'delete']
+        );
     }
 }

@@ -1,0 +1,91 @@
+<div class="d-sm-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 page-title mb-0">Buildings</h1>
+  <button type="button" class="btn btn-primary mt-2 mt-sm-0 admin-only" id="newBuildingButton"><i class="fa-solid fa-plus me-1"></i>New building</button>
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Address</th><th scope="col">Manager</th><th scope="col">Stairways</th><th scope="col" class="text-end">Actions</th></tr></thead>
+  <tbody id="buildingTable"></tbody>
+</table></div>
+<div class="card-body text-muted d-none" id="buildingTableEmpty">No buildings found.</div>
+</div>
+
+<div class="modal fade" id="buildingModal" tabindex="-1" aria-labelledby="buildingModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" id="buildingForm">
+      <div class="modal-header"><h2 class="modal-title h5" id="buildingModalLabel">Building</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label for="buildingName" class="form-label">Name</label><input type="text" class="form-control" id="buildingName" name="name" maxlength="89" required></div>
+        <div class="mb-3"><label for="buildingAddress" class="form-label">Address</label><input type="text" class="form-control" id="buildingAddress" name="address" maxlength="200"></div>
+        <div class="mb-3"><label for="buildingManager" class="form-label">Manager</label><select class="form-select" id="buildingManager" name="manager_id"></select></div>
+        <div class="form-check mb-3">
+          <input type="checkbox" class="form-check-input" id="buildingActive" name="is_active" aria-describedby="buildingActiveHelp" checked>
+          <label class="form-check-label" for="buildingActive">Active</label>
+          <div class="form-text" id="buildingActiveHelp">A deactivated building (for example a sold one) keeps its history. Only the admin sees it, and nothing in it can be changed until it is active again.</div>
+        </div>
+        <fieldset>
+          <legend class="form-label fs-6">Stairways</legend>
+          <div class="mb-3">
+            <label for="stairwayCount" class="form-label">Number of stairways</label>
+            <select class="form-select" id="stairwayCount" aria-describedby="stairwayCountHelp"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+            <div class="form-text" id="stairwayCountHelp">Every stairway has its own chat. Lowering the number removes the last stairways: their chats and messages are deleted and their residents are left without a stairway.</div>
+          </div>
+          <div id="stairwayRows"></div>
+        </fieldset>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="workersModal" tabindex="-1" aria-labelledby="workersModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="workersModalLabel">Workers</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <ul class="list-group mb-3" id="workerList"></ul>
+        <p class="text-muted d-none" id="workerListEmpty">No workers serve this building yet.</p>
+        <form class="input-group" id="workerForm">
+          <label for="workerSelect" class="visually-hidden">Worker to add</label>
+          <select class="form-select" id="workerSelect" name="user_id" required></select>
+          <button type="submit" class="btn btn-primary">Add worker</button>
+        </form>
+        <div class="form-text">Only workers you can already see are listed. Admins can assign any worker.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<template id="buildingRowTemplate">
+  <tr>
+    <td data-field="building_id"></td>
+    <td data-field="name"></td>
+    <td data-field="address"></td>
+    <td data-field="manager_name"></td>
+    <td><ul class="list-unstyled small mb-0" data-role="stairways"></ul></td>
+    <td class="text-end text-nowrap">
+      <button type="button" class="btn btn-sm btn-outline-secondary staff-only" data-action="workers" aria-label="Workers of this building"><i class="fa-solid fa-helmet-safety"></i></button>
+      <button type="button" class="btn btn-sm btn-outline-primary admin-only" data-action="edit" aria-label="Edit building"><i class="fa-solid fa-pen"></i></button>
+      <button type="button" class="btn btn-sm btn-outline-danger admin-only" data-action="delete" aria-label="Delete building"><i class="fa-solid fa-trash"></i></button>
+    </td>
+  </tr>
+</template>
+
+<template id="stairwayLineTemplate">
+  <li></li>
+</template>
+
+<template id="stairwayRowTemplate">
+  <div class="row g-2 align-items-end mb-2">
+    <div class="col-12 col-sm-3 fw-semibold pb-sm-2" data-field="stairway" aria-hidden="true"></div>
+    <label class="col form-label mb-0"><span class="visually-hidden" data-field="stairway"></span> Floors<input type="number" class="form-control mt-1" data-role="floors" min="1" max="100" required></label>
+    <label class="col form-label mb-0"><span class="visually-hidden" data-field="stairway"></span> Apartments per floor<input type="number" class="form-control mt-1" data-role="apartments" min="1" max="50" required></label>
+  </div>
+</template>
+
+<template id="workerItemTemplate">
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <span><span data-field="full_name"></span> <span class="text-muted small" data-field="email"></span></span>
+    <button type="button" class="btn btn-sm btn-outline-danger" data-action="remove" aria-label="Remove worker"><i class="fa-solid fa-xmark"></i></button>
+  </li>
+</template>
